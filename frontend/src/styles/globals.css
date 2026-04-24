@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply min-h-screen bg-slate-950 text-slate-100;
+    background-image: radial-gradient(circle at 20% 10%, rgba(52, 211, 153, 0.15), transparent 40%),
+      radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.12), transparent 35%),
+      radial-gradient(circle at 50% 80%, rgba(167, 139, 250, 0.15), transparent 45%);
+  }
+
+  body.light-mode {
+    @apply bg-slate-100 text-slate-900;
+    background-image: radial-gradient(circle at 20% 10%, rgba(16, 185, 129, 0.2), transparent 35%),
+      radial-gradient(circle at 80% 20%, rgba(59, 130, 246, 0.2), transparent 35%);
+  }
+
+  * {
+    @apply box-border;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply rounded-2xl border border-white/20 bg-white/10 p-5 shadow-xl backdrop-blur-md;
+  }
+
+  .light-mode .glass-card {
+    @apply border-slate-300 bg-white/70;
+  }
+
+  .page-enter {
+    animation: fadeSlideIn 0.45s ease both;
+  }
+
+  .interactive-scale {
+    @apply transition-transform duration-300 hover:scale-[1.02];
+  }
+
+  .neon-button {
+    @apply rounded-xl px-4 py-2 font-semibold text-slate-900 transition-all duration-300 hover:scale-105;
+    background: linear-gradient(135deg, #34d399, #38bdf8, #a78bfa);
+  }
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
